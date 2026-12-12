@@ -83,9 +83,9 @@ def dashboard():
     ).add_params(pick).properties(
         width=350, height=330,
         title=alt.Title("1. Pick a month",
-                        subtitle=["Darker squares = more late flights. Click a square to",
-                                  "filter the chart on the right. Shift-click adds more,",
-                                  "double-click resets."]),
+                        subtitle=["Darker squares = a higher share of flights late. Click a",
+                                  "square to filter the chart on the right. Shift-click",
+                                  "adds more, double-click resets."]),
     )
 
     bars = base.transform_filter(pick).transform_joinaggregate(
@@ -158,6 +158,7 @@ def airline_causes():
         x=alt.X("yearmonth(date):T", title=None,
                 axis=alt.Axis(format="%Y", tickCount="year", labelAngle=0, ticks=False)),
         y=alt.Y("pct:Q", stack="zero", title="Share of arrivals 15+ min late (%)",
+                scale=alt.Scale(domainMin=0),
                 axis=alt.Axis(grid=True, gridColor="#eeeeee", tickCount=6)),
         color=alt.Color("cause:N", title="Why the flight was late",
                         scale=alt.Scale(domain=CAUSE_ORDER, range=CAUSE_COLORS),

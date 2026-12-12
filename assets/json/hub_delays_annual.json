@@ -237,9 +237,30 @@
     "axis": {
       "labelFontSize": 12,
       "titleFontSize": 13
+    },
+    "legend": {
+      "labelFontSize": 12,
+      "titleFontSize": 12
+    },
+    "title": {
+      "anchor": "start",
+      "fontSize": 16,
+      "color": "#222",
+      "subtitleFontSize": 12,
+      "subtitleColor": "#555"
     }
   },
   "description": "Annual BTS delay rates at Chicago O\u2019Hare, Atlanta, Dallas/Fort Worth, and Denver.",
+  "title": {
+    "text": "Late flights at four major hubs, by year",
+    "subtitle": "Share of each airport's flights arriving 15 or more minutes late."
+  },
+  "transform": [
+    {
+      "calculate": "{\"ORD\": \"Chicago O\u2019Hare\", \"ATL\": \"Atlanta\", \"DFW\": \"Dallas/Fort Worth\", \"DEN\": \"Denver\"}[datum.airport]",
+      "as": "hub"
+    }
+  ],
   "mark": {
     "type": "line",
     "point": {
@@ -265,15 +286,15 @@
       }
     },
     "color": {
-      "field": "airport",
+      "field": "hub",
       "type": "nominal",
       "title": "Airport",
       "scale": {
         "domain": [
-          "ORD",
-          "ATL",
-          "DFW",
-          "DEN"
+          "Chicago O\u2019Hare",
+          "Atlanta",
+          "Dallas/Fort Worth",
+          "Denver"
         ],
         "range": [
           "#0e3d7e",
@@ -287,15 +308,15 @@
       }
     },
     "strokeDash": {
-      "field": "airport",
+      "field": "hub",
       "type": "nominal",
       "title": "Airport",
       "scale": {
         "domain": [
-          "ORD",
-          "ATL",
-          "DFW",
-          "DEN"
+          "Chicago O\u2019Hare",
+          "Atlanta",
+          "Dallas/Fort Worth",
+          "Denver"
         ],
         "range": [
           [
@@ -324,7 +345,7 @@
     },
     "tooltip": [
       {
-        "field": "airport",
+        "field": "hub",
         "title": "Airport"
       },
       {

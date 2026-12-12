@@ -17,6 +17,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent
 AIRPORTS = ["ORD", "ATL", "DFW", "DEN"]
+HUB_NAMES = ["Chicago O’Hare", "Atlanta", "Dallas/Fort Worth", "Denver"]
 MONTHS = pd.period_range("2018-01", "2026-09", freq="M")
 YEARS = list(range(2018, 2026))
 
@@ -72,7 +73,15 @@ def write_chart(name, data, **chart):
         "data": {"values": json.loads(data.to_json(orient="records"))},
         "width": "container",
         "height": 300,
-        "config": {"view": {"stroke": None}, "axis": {"labelFontSize": 12, "titleFontSize": 13}},
+        "config": {
+            "view": {"stroke": None},
+            "axis": {"labelFontSize": 12, "titleFontSize": 13},
+            "legend": {"labelFontSize": 12, "titleFontSize": 12},
+            "title": {
+                "anchor": "start", "fontSize": 16, "color": "#222",
+                "subtitleFontSize": 12, "subtitleColor": "#555",
+            },
+        },
         **chart,
     }
     (ROOT / "assets/json" / f"{name}.json").write_text(json.dumps(spec, indent=2) + "\n")
@@ -88,6 +97,10 @@ def main():
     write_chart(
         "ord_weather_monthly", weather_data(args.station_csv),
         description="Monthly O’Hare delay rates against measurable snowfall days. December 2022 is highlighted.",
+        title={
+            "text": "Snow days and late flights at O’Hare, by month",
+            "subtitle": "Each dot is one month. The large dark blue dot is December 2022.",
+        },
         mark={"type": "circle", "stroke": "white", "strokeWidth": 0.6},
         encoding={
             "x": {
@@ -109,22 +122,30 @@ def main():
     write_chart(
         "hub_delays_annual", hub_data(args.bts_zip),
         description="Annual BTS delay rates at Chicago O’Hare, Atlanta, Dallas/Fort Worth, and Denver.",
+        title={
+            "text": "Late flights at four major hubs, by year",
+            "subtitle": "Share of each airport's flights arriving 15 or more minutes late.",
+        },
+        transform=[{
+            "calculate": f"{json.dumps(dict(zip(AIRPORTS, HUB_NAMES)), ensure_ascii=False)}[datum.airport]",
+            "as": "hub",
+        }],
         mark={"type": "line", "point": {"filled": True, "size": 54}},
         encoding={
             "x": {"field": "year", "type": "ordinal", "title": "Year", "axis": {"labelAngle": 0}},
             "y": delay_rate_axis(),
             "color": {
-                "field": "airport", "type": "nominal", "title": "Airport",
-                "scale": {"domain": AIRPORTS, "range": ["#0e3d7e", "#626262", "#8c3e29", "#35775c"]},
+                "field": "hub", "type": "nominal", "title": "Airport",
+                "scale": {"domain": HUB_NAMES, "range": ["#0e3d7e", "#626262", "#8c3e29", "#35775c"]},
                 "legend": {"orient": "top"},
             },
             "strokeDash": {
-                "field": "airport", "type": "nominal", "title": "Airport",
-                "scale": {"domain": AIRPORTS, "range": [[1, 0], [6, 3], [2, 2], [8, 3, 2, 3]]},
+                "field": "hub", "type": "nominal", "title": "Airport",
+                "scale": {"domain": HUB_NAMES, "range": [[1, 0], [6, 3], [2, 2], [8, 3, 2, 3]]},
                 "legend": {"orient": "top"},
             },
             "tooltip": [
-                {"field": "airport", "title": "Airport"},
+                {"field": "hub", "title": "Airport"},
                 {"field": "year", "title": "Year"},
                 {"field": "late_rate", "type": "quantitative", "title": "Flights 15+ min late", "format": ".1%"},
                 {"field": "arr_del15", "type": "quantitative", "title": "Late arrivals", "format": ",.0f"},

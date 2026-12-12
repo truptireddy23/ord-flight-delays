@@ -61,6 +61,11 @@ $dark-900: #17191a;
     }
   }
 
+  // Chart tooltips keep a light background, so their rows must not be striped dark
+  #vg-tooltip-element table tr:nth-child(even) {
+    background-color: transparent;
+  }
+
   // Lists
   .list-group-item-action {
     background-color: $dark-600;
