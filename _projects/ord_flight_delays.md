@@ -46,6 +46,8 @@ On December 22–23, 2022, an Arctic front brought snow, strong winds, and bitte
 
 *Each dot is one month from January 2018 through September 2026. The larger blue dot marks December 2022, when NOAA recorded four days with measurable snowfall at O’Hare. Hover to see the month, snow days, delay rate, and cancellations. Snow days count daily snowfall above zero at the airport. The delay rate divides late arrivals by BTS’s reported flight count. High delay rates also occur in months with zero measurable snow. [Chart data]({{ '/data/ord_weather_monthly.csv' | relative_url }})*
 
+So, do snowier months have more delays? In winter, they tend to. From November through March, **22.3%** of flights arrived late in months with at least seven snow days, compared with **17.6%** in months with fewer. But snow is only part of the picture. June, July and August had no measurable snow at all, and **24.3%** of their flights arrived late. This comparison shows a pattern, not proof that snow caused the extra delays.
+
 ## Is O’Hare worse than other major hubs?
 
 O’Hare’s ranking changes over time. In 2024, **20.4%** of reported ORD flights arrived late, compared with **23.7%** in Dallas/Fort Worth. In 2025, O’Hare had the highest rate of the four hubs at **24.9%**, followed by Dallas/Fort Worth (23.9%), Denver (23.3%), and Atlanta (18.5%). All four hubs had lower delay rates in 2020 than in 2019, so the pandemic-era dip was visible beyond Chicago.
@@ -54,12 +56,15 @@ O’Hare’s ranking changes over time. In 2024, **20.4%** of reported ORD fligh
 
 *Annual airport delay rates, 2018–2025. Each point divides the annual total of flights arriving at least 15 minutes late by the annual reported flight count. The chart uses complete calendar years for all four airports. Hover over a point for the flight counts and late-arrival rate. [Chart data]({{ '/data/hub_delays_annual.csv' | relative_url }})*
 
+## So why are flights into O'Hare late?
+
+There is no single culprit. Most late arrivals trace back to three causes of similar size: a crowded air traffic system, planes already running late from an earlier trip, and problems within the airline's control. Extreme weather accounts for only about 4 in 100 late flights on its own, although everyday bad weather is also counted within the air traffic system's share. Delays also depend on when you fly and with whom: summer months and snowy winter months tend to be worse, and some airlines are late more often than others. O'Hare is not always the worst of the big hubs, but in 2025 it had the highest delay rate of the four we compared.
+
 ## Sources
 
 - **Main data:** Bureau of Transportation Statistics, U.S. Department of Transportation. [Airline On-Time Statistics and Delay Causes](https://www.transtats.bts.gov/OT_Delay/OT_DelayCause1.asp). Our cleaned O'Hare file is [ord_delays.csv](https://raw.githubusercontent.com/truptireddy23/ord-flight-delays/main/data/ord_delays.csv).
-- **Charts:** the dashboard and airline dropdown chart were made with Python and Altair. Code: [part2_ord_flight_delays.ipynb](https://github.com/truptireddy23/ord-flight-delays/blob/main/python_notebooks/part2_ord_flight_delays.ipynb) (data cleaning) and [make_charts.py](https://github.com/truptireddy23/ord-flight-delays/blob/main/make_charts.py) (article charts).
-
-- **Context data and methods:** The snow chart joins NOAA’s [O’Hare daily station CSV (USW00094846)](https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/access/USW00094846.csv) to the group’s monthly ORD flight totals. The airport comparison uses the BTS raw download for all major airports. The steps for both charts are in [make_context_charts.py](https://github.com/truptireddy23/ord-flight-delays/blob/main/make_context_charts.py).
+- **Charts:** we made all four charts on this page ourselves. The dashboard and airline dropdown chart use Python and Altair. Code: [part2_ord_flight_delays.ipynb](https://github.com/truptireddy23/ord-flight-delays/blob/main/python_notebooks/part2_ord_flight_delays.ipynb) (data cleaning) and [make_charts.py](https://github.com/truptireddy23/ord-flight-delays/blob/main/make_charts.py) (article charts).
+- **Context data and methods:** The snow chart joins NOAA’s [O’Hare daily station CSV (USW00094846)](https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/access/USW00094846.csv) to the group’s monthly ORD flight totals. The airport comparison uses the BTS raw download for all major airports. Our code for both charts is in [make_context_charts.py](https://github.com/truptireddy23/ord-flight-delays/blob/main/make_context_charts.py).
 
 <div class="left">
 {% include elements/button.html link="https://raw.githubusercontent.com/truptireddy23/ord-flight-delays/main/data/ord_delays.csv" text="The Data" %}

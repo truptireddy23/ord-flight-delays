@@ -853,9 +853,24 @@
     "axis": {
       "labelFontSize": 12,
       "titleFontSize": 13
+    },
+    "legend": {
+      "labelFontSize": 12,
+      "titleFontSize": 12
+    },
+    "title": {
+      "anchor": "start",
+      "fontSize": 16,
+      "color": "#222",
+      "subtitleFontSize": 12,
+      "subtitleColor": "#555"
     }
   },
   "description": "Monthly O\u2019Hare delay rates against measurable snowfall days. December 2022 is highlighted.",
+  "title": {
+    "text": "Snow days and late flights at O\u2019Hare, by month",
+    "subtitle": "Each dot is one month. The large dark blue dot is December 2022."
+  },
   "mark": {
     "type": "circle",
     "stroke": "white",
